@@ -104,11 +104,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="MockDice.h" />
+    <ClInclude Include="MockListener.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BoardTests.cpp" />
+    <ClCompile Include="DiceTests.cpp" />
     <ClCompile Include="GameTests.cpp" />
+    <ClCompile Include="MockDiceTests.cpp" />
+    <ClCompile Include="MockListenerTests.cpp" />
     <ClCompile Include="PieceTests.cpp" />
     <ClCompile Include="test.cpp" />
     <ClCompile Include="pch.cpp">
