@@ -21,6 +21,9 @@
     <ClInclude Include="BoardConstants.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Dice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="EColor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -39,7 +42,13 @@
     <ClInclude Include="IBoard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="IDice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="IGame.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IGameListener.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="IPiece.h">
@@ -54,6 +63,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Board.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Dice.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Game.cpp">

@@ -132,11 +132,6 @@ bool Board::IsValidPieceId(PieceId id)
         && id.index >= 0 && id.index < kPiecesPerPlayer;
 }
 
-bool Board::IsValidDiceValue(int diceValue)
-{
-    return diceValue >= kMinDiceValue && diceValue <= kMaxDiceValue;
-}
-
 int Board::ToStorageIndex(PieceId id)
 {
     return static_cast<int>(id.color) * kPiecesPerPlayer + id.index;

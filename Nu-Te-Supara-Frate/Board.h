@@ -21,7 +21,6 @@ public:
 
 private:
     static bool IsValidPieceId(PieceId id);
-    static bool IsValidDiceValue(int diceValue);
     static int ToStorageIndex(PieceId id);
 
     Piece& GetPieceRef(PieceId id);

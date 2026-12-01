@@ -24,6 +24,11 @@ namespace BoardConstants
 
     constexpr int kNoSquare = -1;
 
+    constexpr bool IsValidDiceValue(int diceValue)
+    {
+        return diceValue >= kMinDiceValue && diceValue <= kMaxDiceValue;
+    }
+
     constexpr int GetStartSquare(EColor color)
     {
         return static_cast<int>(color) * kSquaresBetweenStarts;
