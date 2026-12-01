@@ -8,10 +8,9 @@ class NuTeSuparaFrateUI : public QMainWindow
     Q_OBJECT
 
 public:
-    NuTeSuparaFrateUI(QWidget *parent = nullptr);
+    NuTeSuparaFrateUI(QWidget* parent = nullptr);
     ~NuTeSuparaFrateUI();
 
 private:
     Ui::NuTeSuparaFrateUIClass ui;
 };
-
