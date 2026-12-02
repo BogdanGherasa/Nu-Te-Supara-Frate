@@ -2,6 +2,7 @@
 
 #include "BoardConstants.h"
 
+#include <cstddef>
 #include <stdexcept>
 
 using namespace BoardConstants;
@@ -132,11 +133,6 @@ bool Board::IsValidPieceId(PieceId id)
         && id.index >= 0 && id.index < kPiecesPerPlayer;
 }
 
-bool Board::IsValidDiceValue(int diceValue)
-{
-    return diceValue >= kMinDiceValue && diceValue <= kMaxDiceValue;
-}
-
 int Board::ToStorageIndex(PieceId id)
 {
     return static_cast<int>(id.color) * kPiecesPerPlayer + id.index;
@@ -144,7 +140,6 @@ int Board::ToStorageIndex(PieceId id)
 
 Piece& Board::GetPieceRef(PieceId id)
 {
-
     return const_cast<Piece&>(static_cast<const Board&>(*this).GetPieceRef(id));
 }
 
@@ -154,7 +149,7 @@ const Piece& Board::GetPieceRef(PieceId id) const
     {
         throw std::out_of_range("Board: id de pion invalid");
     }
-    return m_pieces[ToStorageIndex(id)];
+    return m_pieces[static_cast<std::size_t>(ToStorageIndex(id))];
 }
 
 int Board::ComputeTargetProgress(const Piece& piece, int diceValue)
