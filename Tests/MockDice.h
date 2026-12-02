@@ -5,17 +5,14 @@
 #include <queue>
 #include <stdexcept>
 
-// Zar fals care returnează valori prestabilite, pentru teste deterministe.
 class MockDice : public IDice
 {
 public:
-    // Adaugă o valoare în coada de rezultate.
     void Enqueue(int value)
     {
         m_values.push(value);
     }
 
-    // Adaugă mai multe valori dintr-o listă.
     void EnqueueAll(std::initializer_list<int> values)
     {
         for (int v : values)

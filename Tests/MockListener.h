@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 
-// Listener fals care înregistrează toate evenimentele, pentru verificare în teste.
 class MockListener : public IGameListener
 {
 public:
