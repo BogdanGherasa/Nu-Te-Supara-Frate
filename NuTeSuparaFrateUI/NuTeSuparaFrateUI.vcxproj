@@ -65,12 +65,12 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Rog Strix\OneDrive\Desktop\Inginerie Software\IS\Nu-Te-Supara-Frate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Rog Strix\OneDrive\Desktop\Inginerie Software\IS\Nu-Te-Supara-Frate;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
@@ -115,9 +115,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Nu-Te-Supara-Frate\Nu-Te-Supara-Frate.vcxproj">
       <Project>{20c248fb-f081-4734-aefa-572db8cdbf08}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\Tests\Tests.vcxproj">
-      <Project>{69232a5f-95cd-43c7-8704-0e954d3eb687}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -4,30 +4,41 @@
 #include <memory>
 
 #include "ui_NuTeSuparaFrateUI.h"
-
-#include "EColor.h"
+#include "IGame.h"
+#include "IGameListener.h"
 
 class QStackedWidget;
 class QLabel;
-class Game;
+class BoardWidget;
 
-class NuTeSuparaFrateUI : public QMainWindow
+class NuTeSuparaFrateUI : public QMainWindow, public IGameListener
 {
     Q_OBJECT
 
 public:
     NuTeSuparaFrateUI(QWidget* parent = nullptr);
-    ~NuTeSuparaFrateUI();
+    ~NuTeSuparaFrateUI() override;
 
     int selectedPlayerCount() const;
+
+    void OnDiceRolled(EColor player, int diceValue) override;
+    void OnPieceMoved(PieceId id, int newProgress) override;
+    void OnPieceCaptured(PieceId capturedId) override;
+    void OnTurnChanged(EColor newPlayer) override;
+    void OnGameOver(EColor winner) override;
 
 private:
     Ui::NuTeSuparaFrateUIClass ui;
 
     QStackedWidget* m_pages = nullptr;
     QLabel* m_gameInfoLabel = nullptr;
+    QLabel* m_diceLabel = nullptr;
+    QLabel* m_statusLabel = nullptr;
 
-    std::unique_ptr<Game> m_game;
+    BoardWidget* m_boardWidget = nullptr;
+
+    std::unique_ptr<IGame> m_game;
+    bool m_listenerRegistered = false;
 
     int m_selectedPlayerCount = 2;
 

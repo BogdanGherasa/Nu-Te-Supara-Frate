@@ -5,7 +5,13 @@
 #include <QPainter>
 #include <QPointF>
 #include <QMouseEvent>
+#include <QString>
 #include <array>
+
+#include "EMoveResult.h"
+
+class IGame;
+class IPiece;
 
 class BoardWidget : public QWidget
 {
@@ -14,35 +20,50 @@ class BoardWidget : public QWidget
 public:
     explicit BoardWidget(QWidget* parent = nullptr);
 
+    void setGame(IGame* game);
+    void setDiceValue(int value);
+
+signals:
+    void moveMessage(const QString& message);
+
 protected:
     void paintEvent(QPaintEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
 
 private:
-    // Desenarea tablei
     void drawBoard(QPainter& painter);
     void drawTrack(QPainter& painter);
-
-    // Desenarea pionilor
     void drawPawns(QPainter& painter);
-    void drawBasePawns(
+
+    void drawPawn(
         QPainter& painter,
-        int row,
-        int col,
+        const QPointF& position,
         const QColor& color,
-        int firstPawnId
+        int pawnId,
+        qreal radius,
+        bool movable
     );
 
-    // Initializarea pozitiilor
-    void initializeTrackPositions();
+    QPointF basePawnPosition(int colorIndex, int pawnIndex) const;
+    QPointF homePawnPosition(int colorIndex, int homeSquare) const;
+    QPointF getPiecePosition(
+        const IPiece& piece,
+        int colorIndex,
+        int pawnIndex
+    ) const;
 
-    // Calcularea pozitiilor
+    QColor getPawnColor(int colorIndex) const;
+    QString moveResultToString(EMoveResult result) const;
+
+    void initializeTrackPositions();
     QPointF trackPosition(int square) const;
 
-    // Pozitiile celor 40 de casute
     std::array<QPointF, 40> m_trackPositions;
 
-    // Selectia pionului
-    int m_selectedPawn = -1;
-};
+    IGame* m_game = nullptr;
 
+    int m_diceValue = 0;
+    int m_selectedPawn = -1;
+
+    void drawDice(QPainter& painter);
+};

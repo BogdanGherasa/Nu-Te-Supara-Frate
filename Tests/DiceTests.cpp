@@ -38,6 +38,5 @@ TEST(DiceTest, DiceProducesMultipleDistinctValues)
     {
         values.insert(dice.Roll());
     }
-    // Cu 100 de aruncări, e aproape imposibil să nu apară cel puțin 3 valori distincte
     EXPECT_GE(values.size(), static_cast<std::size_t>(3));
 }

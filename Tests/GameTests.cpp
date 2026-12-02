@@ -103,7 +103,6 @@ protected:
         ASSERT_EQ(game.GetCurrentPlayer(), EColor::Red);
     }
 
-    // Blue nu scoate niciun pion din baza, asa ca la randul lui doar paseaza.
     void PlayUntilRedWins()
     {
         game.Start(IGame::kMinPlayerCount);

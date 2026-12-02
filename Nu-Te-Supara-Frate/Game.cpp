@@ -206,7 +206,6 @@ bool Game::IsRegistered(const IGameListener* listener) const
 
 void Game::NotifyListeners(const std::function<void(IGameListener&)>& notify) const
 {
-    // Se parcurge o copie, ca un listener sa se poata dezabona in timpul notificarii.
     const std::vector<IGameListener*> listeners = m_listeners;
     for (IGameListener* listener : listeners)
     {
