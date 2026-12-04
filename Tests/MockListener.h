@@ -46,11 +46,9 @@ public:
         ++m_gameOverCount;
     }
 
-    // Acces la evenimentele înregistrate
     const std::vector<Event>& GetEvents() const { return m_events; }
     int GetEventCount() const { return static_cast<int>(m_events.size()); }
 
-    // Contorizare pe tip
     int GetDiceRolledCount() const { return m_diceRolledCount; }
     int GetPieceMovedCount() const { return m_pieceMovedCount; }
     int GetPieceCapturedCount() const { return m_pieceCapturedCount; }
