@@ -36,11 +36,9 @@ Global
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Debug|x64.ActiveCfg = Debug|x64
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Debug|x64.Build.0 = Debug|x64
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Debug|x86.ActiveCfg = Debug|x64
-		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Debug|x86.Build.0 = Debug|x64
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Release|x64.ActiveCfg = Release|x64
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Release|x64.Build.0 = Release|x64
 		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Release|x86.ActiveCfg = Release|x64
-		{82F0FDA9-1784-4AFA-9F38-3A3429F3216D}.Release|x86.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
